@@ -9,8 +9,8 @@
     "auto_close_seconds": 10
   },
   {
-    "name": "取纸巾提醒",
-    "content": "检查下是否去取纸巾了",
+    "name": "取快递提醒",
+    "content": "检查下是否去取快递了",
     "start": "2026-08-14 13:59:00",
     "interval_minutes": 0,
     "color": "#FFE082",
