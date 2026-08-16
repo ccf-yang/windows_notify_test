@@ -1,0 +1,37 @@
+name: Build Windows EXE (manual)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-exe:
+    name: Build reminder.exe
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install PyInstaller
+        run: pip install pyinstaller
+
+      - name: Build reminder.exe
+        shell: pwsh
+        run: |
+          python -m PyInstaller --noconfirm --clean --onefile --windowed --name reminder reminder.py
+          New-Item -ItemType Directory -Force build | Out-Null
+          Copy-Item dist\reminder.exe build\reminder.exe -Force
+          Copy-Item config.json build\config.json -Force
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: reminder-windows-exe
+          path: |
+            build/reminder.exe
+            build/config.json
+          if-no-files-found: error
