@@ -3,6 +3,12 @@
 .gemini
 .opencode
 
+# Temp attachment files
+.monkeycode-tmp-files
+
+# PyInstaller
+*.spec
+
 # IDE and Editors
 **/.idea/
 **/.vscode/
